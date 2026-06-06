@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="clr-namespace:OctopathTravelerGUI.Converters"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             Background="#fcfcfc"
+             x:Class="OctopathTravelerGUI.Views.BeastsSelectionView">
+    <UserControl.Resources>
+        <converters:GetFullBodyImage x:Key="FullBodyConverter"/>
+    </UserControl.Resources>
+    <Grid RowDefinitions="Auto, *, Auto" Margin="20" RowSpacing="20">
+        
+        <TextBlock Grid.Row="0" Text="Elegir bestias" FontSize="26" FontWeight="Bold" Foreground="#1a1a1a" HorizontalAlignment="Center"/>
+
+        <Grid Grid.Row="1" ColumnDefinitions="3*, 4*, 3*" ColumnSpacing="8">
+            
+            <Border Grid.Column="0" Background="#fcfcfc" Padding="15" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Seleccionar Unidad" FontWeight="Bold" Foreground="#1a1a1a"/>
+                    <AutoCompleteBox x:Name="BeastComboBox" 
+                                     FilterMode="Contains"
+                                     PlaceholderText="Selecciona una bestia" 
+                                     HorizontalAlignment="Stretch"/>
+        
+                    <Button Content="Añadir Bestia al Equipo" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            Background="#e6e8e6" Margin="0,15,0,0" Click="OnAddBeastClick" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#fcfcfc" Padding="15" CornerRadius="8">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0" Text="{Binding SelectedItem, ElementName=BeastComboBox}" 
+                               FontWeight="Bold" Foreground="#1a1a1a" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    
+                    <Image Grid.Row="1" x:Name="BeastImage" 
+                           Source="{Binding SelectedItem, ElementName=BeastComboBox, Converter={StaticResource FullBodyConverter}}"
+                           Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Background="#fcfcfc" Padding="15" CornerRadius="8">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0" Text="Equipo Actual" FontWeight="Bold" Foreground="#1a1a1a" Margin="0,0,0,10"/>
+                    <ListBox Grid.Row="1" x:Name="AddedBeastsList" Background="#f0f0f0" CornerRadius="4"/>
+                </Grid>
+            </Border>
+            
+        </Grid>
+
+        <Button Grid.Row="2" Content="Confirmar Selección de Bestias" HorizontalAlignment="Center" 
+                Padding="40,15" Background="#9999ff" FontWeight="Bold" Foreground="White" Click="OnConfirmClick"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:interfaces="clr-namespace:OctopathTravelerGUI.Models.Interfaces"
+             xmlns:converters="clr-namespace:OctopathTravelerGUI.Converters"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="OctopathTravelerGUI.Views.WinnerView"
+             Background="#ffffff"
+             x:DataType="interfaces:IWinner">
+    
+    <UserControl.Resources>
+        <converters:GetWinnerInfo x:Key="WinnerInfoConverter"/>
+        <converters:GetWinnerImage x:Key="WinnerImageConverter"/>
+    </UserControl.Resources>
+    
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+            <TextBlock Text="{Binding Converter={StaticResource WinnerInfoConverter}}" 
+                       Foreground="#1a1a1a" FontWeight="Medium" FontSize="20" 
+                       HorizontalAlignment="Center" Margin="0,0,0,20"
+                       TextWrapping="Wrap" TextAlignment="Center"/>
+            
+            <ItemsControl ItemsSource="{Binding Team}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Image Stretch="Uniform" MaxHeight="200" StretchDirection="DownOnly">
+                            <Image.Source>
+                                <MultiBinding Converter="{StaticResource WinnerImageConverter}">
+                                    
+                                    <Binding /> 
+                                    
+                                    <Binding Path="DataContext.WinnerOption" 
+                                             RelativeSource="{RelativeSource AncestorType=UserControl}"
+                                             x:CompileBindings="False"/>
+                                             
+                                </MultiBinding>
+                            </Image.Source>
+                        </Image>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+        </StackPanel>
+    </Grid>
+</UserControl>

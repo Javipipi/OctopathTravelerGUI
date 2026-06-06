@@ -1,0 +1,226 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:interfaces="clr-namespace:OctopathTravelerGUI.Models.Interfaces"
+             xmlns:converters="clr-namespace:OctopathTravelerGUI.Converters"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             MinWidth="800" MinHeight="600"
+             MaxWidth="1000" MaxHeight="800"
+             x:Class="OctopathTravelerGUI.Views.BoardView"
+             Background="#fcfcfc"
+             x:DataType="interfaces:IState">
+    <UserControl.Resources>
+        <converters:GetFaceImage x:Key="FaceConverter"/>
+        <converters:GetBoardImage x:Key="BodyConverter"/>
+        <converters:GetStateInfo x:Key="MenuHeaderConverter"/>
+        <converters:ApplyOpacityToBeast x:Key="OpacityToBeast"/>
+        <converters:ChangeColorToBeast x:Key="BackgroundColor"/>
+    </UserControl.Resources>
+    
+    <Grid ColumnDefinitions="*, 160" Margin="10">
+        
+        <Grid Grid.Column="0" RowDefinitions="Auto, *, *" Margin="0,0,10,0">
+            
+            <Border Grid.Row="0" Background="White" Margin="0,24,0,24">
+                <StackPanel Orientation="Horizontal" Spacing="80" HorizontalAlignment="Left">
+                    
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontWeight="Bold" VerticalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding CurrentRoundTurns}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="1"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border Background="#e6e8e6" BorderBrush="Black" BorderThickness="1">
+                                        <Image Source="{Binding Converter={StaticResource FaceConverter}}" Width="40" Height="40" Stretch="UniformToFill"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontWeight="Bold" VerticalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding NextRoundTurns}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="1"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border Background="#e6e8e6" BorderBrush="Gray" BorderThickness="1">
+                                        <Image Source="{Binding Converter={StaticResource FaceConverter}}" Width="40" Height="40" Stretch="UniformToFill"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    
+                </StackPanel>
+            </Border>
+            
+            <Border Grid.Row="1" Background="#dcbfbe" Margin="0,0,0,0" Padding="0" BorderBrush="Black" BorderThickness="1, 1, 1, 0">
+                <ItemsControl ItemsSource="{Binding Beasts}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="interfaces:IBeast">
+                            <Border Background="{Binding HP, Converter={StaticResource BackgroundColor}}" 
+                                    PointerPressed="OnBeastClicked" BorderBrush="Black" BorderThickness="1" Margin="0" 
+                                    ClipToBounds="True">
+        
+                                <Grid>
+            
+                                    <Image Source="{Binding Name, Converter={StaticResource BodyConverter}}" 
+                                           Opacity="{Binding HP, Converter={StaticResource OpacityToBeast}}"
+                                           Stretch="UniformToFill" StretchDirection="DownOnly"/>
+            
+                                    <Grid HorizontalAlignment="Right" VerticalAlignment="Top" Margin="1" ZIndex="1" 
+                                          Width="32" Height="32">
+    
+                                        <Image Source="avares://OctopathTravelerGUI/Assets/Icons/shield.png" 
+                                               Stretch="Uniform"/>
+    
+                                        <TextBlock Text="{Binding Shields}" 
+                                                   Foreground="White" FontWeight="Bold" FontSize="14"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+               
+                                    </Grid>
+            
+                                    <StackPanel VerticalAlignment="Bottom">
+    
+                                        <ProgressBar Height="22"
+                                                     Minimum="0" Maximum="{Binding MaxHP}" Value="{Binding HP}" 
+                                                     Foreground="#4cff4b" Background="Black" MinHeight="0">
+                                            <ProgressBar.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="{TemplateBinding Background}" 
+                                                            ClipToBounds="False" MaxWidth="160">
+                    
+                                                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left">
+                        
+                                                            <TextBlock TextWrapping="WrapWithOverflow" HorizontalAlignment="Right" 
+                                                                       VerticalAlignment="Center" Margin="0,0,8,0" 
+                                                                       FontSize="12" Foreground="Black" FontWeight="Bold">
+                                                                <Run Text="{Binding HP}"/> <Run Text="HP"/>
+                                                            </TextBlock>
+                        
+                                                        </Border>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </ProgressBar.Template>
+                                        </ProgressBar>
+
+                                        <Border Background="Black" Padding="2">
+                                            <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" 
+                                                       HorizontalAlignment="Center" TextWrapping="Wrap" 
+                                                       TextAlignment="Center" FontSize="14"/>
+                                        </Border>
+                                    </StackPanel>
+            
+                                </Grid>
+        
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            
+            <Border Grid.Row="2" Background="#e6e8e6" Padding="0" BorderBrush="Black" BorderThickness="1, 0, 1, 1">
+                <ItemsControl ItemsSource="{Binding Travelers}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="interfaces:ITraveler">
+                            <Border Background="#e6e8e6" PointerPressed="OnTravelerClicked" BorderBrush="Black" BorderThickness="1" Margin="0" ClipToBounds="True">
+        
+                                <Grid>
+                                    <Image Source="{Binding Converter={StaticResource BodyConverter}}" 
+                                           Stretch="None" />
+            
+                                    <Border HorizontalAlignment="Right" VerticalAlignment="Top" BorderBrush="Black" BorderThickness="1, 0, 1, 1"
+                                            Padding="4,2" ZIndex="1">
+                                        <TextBlock Text="{Binding BoostPoints, StringFormat='{}{0} BP'}" 
+                                                   Foreground="Black" FontWeight="Bold" FontSize="16"/>
+                                    </Border>
+            
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <ProgressBar Height="22"
+                                                     Minimum="0" Maximum="{Binding MaxHP}" Value="{Binding HP}" 
+                                                     Foreground="#4cff4b" Background="Black" MinHeight="0">
+                                            <ProgressBar.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="{TemplateBinding Background}" ClipToBounds="False">
+                                                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left">
+                                                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" 
+                                                                       Margin="0,0,8,0" FontSize="12" Foreground="Black" FontWeight="Bold">
+                                                                <Run Text="{Binding HP}"/> <Run Text="HP"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </ProgressBar.Template>
+                                        </ProgressBar>
+                                        <ProgressBar Height="22" Minimum="0" 
+                                                     Maximum="{Binding MaxSP}" Value="{Binding SP}" 
+                                                     Foreground="#9999ff" Background="Black" MinHeight="0">
+                                            <ProgressBar.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="{TemplateBinding Background}" ClipToBounds="False">
+                                                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left">
+                        
+                                                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" 
+                                                                       Margin="0,0,8,0" FontSize="12" Foreground="Black" FontWeight="Bold">
+                                                                <Run Text="{Binding SP}"/> <Run Text="SP"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </ProgressBar.Template>
+                                        </ProgressBar>
+                                        <Border Background="Black" Padding="2">
+                                            <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" 
+                                                               HorizontalAlignment="Center" TextWrapping="Wrap" 
+                                                               TextAlignment="Center" FontSize="14"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            
+        </Grid>
+
+        <Border Grid.Column="1" Background="#fcfcfc" CornerRadius="8" Padding="15" Margin="0, 36">
+            <StackPanel Spacing="10">
+                <TextBlock Text="{Binding Converter={StaticResource MenuHeaderConverter}}" 
+                           Foreground="#1a1a1a" FontWeight="Medium" FontSize="20" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"
+                           TextWrapping="Wrap" TextAlignment="Center"/>
+                
+                <ItemsControl ItemsSource="{Binding Options}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Button Content="{Binding}" 
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,10"
+                                    Click="OnOptionClicked"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                
+            </StackPanel>
+        </Border>
+        
+    </Grid>
+</UserControl>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="AvaloniaApplication1/App.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="AvaloniaApplication1/Views/BeastsSelectionView.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="AvaloniaApplication1/Views/BoardView.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="AvaloniaApplication1/Views/InvalidTeamsView.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="AvaloniaApplication1/Views/MainWindow.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="AvaloniaApplication1/Views/TravelersSelectionView.axaml" value="AvaloniaApplication1/AvaloniaApplication1.csproj" />
+        <entry key="OctopathTravelerGUI/App.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/BeastsSelectionView.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/BoardView.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/InvalidTeamsView.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/MainWindow.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/TravelersSelectionView.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+        <entry key="OctopathTravelerGUI/Views/WinnerView.axaml" value="OctopathTravelerGUI/OctopathTravelerGUI.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
